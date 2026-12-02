@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connect Smart Home Clock</title><style>body{background:#172232;color:white;font:17px system-ui;padding:24px}main{max-width:480px;margin:auto}button{padding:14px;border-radius:9px;font:inherit}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:white}</style><main><h1>Connect your home displays</h1><p>Sign in to identify your account. Database access remains locked.</p><button id="login" disabled>Sign in with Google</button><button id="logout" hidden>Sign out</button><pre id="status" role="status">Loading…</pre><a href="./">Return to clock</a></main><script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+const auth=getAuth(initializeApp({apiKey:"AIzaSyAAe09a7qA5FJaalt61HC3ZocGpbrbAbwM",authDomain:"smart-home-clock.firebaseapp.com",projectId:"smart-home-clock",appId:"1:947712037191:web:37ff5978b592e5d27c7c62"}));
+const login=document.querySelector('#login'),logout=document.querySelector('#logout'),status=document.querySelector('#status');
+onAuthStateChanged(auth,u=>{login.disabled=false;login.hidden=!!u;logout.hidden=!u;status.textContent=u?'Signed in successfully. Your Firebase user ID:\n'+u.uid:'Ready to sign in.';},e=>status.textContent=e.message);
+login.onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){status.textContent=e.code+' — '+e.message}};
+logout.onclick=()=>signOut(auth);
+</script></html>
